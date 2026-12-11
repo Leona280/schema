@@ -27,6 +27,11 @@
                     {{ auth()->user()->name }}
                 </button>
                 <div x-show="buka" x-cloak class="absolute right-0 z-20 mt-2 w-48 rounded-xl border border-[#dcdcd8] bg-white p-2 shadow-lg">
+                    
+                    <a href="{{ route('admin.profil') }}" class="block w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-sage-mist">
+                        Profil
+                    </a>
+                    
                     <form method="POST" action="{{ route('keluar') }}">
                         @csrf
                         <button class="w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-sage-mist">Keluar</button>

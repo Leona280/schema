@@ -49,6 +49,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', PastikanStaf::class]
     Route::resource('mapel', MataPelajaranController::class)->parameters(['mapel' => 'mapel'])->except(['show', 'create']);
     Route::resource('notifikasi', AdminNotifikasiController::class)->parameters(['notifikasi' => 'notifikasi'])->except('show');
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
+    Route::view('/profil', 'admin.profil.index')->name('profil');
 
     // Kelola akun hanya untuk admin
     Route::middleware(PastikanAdmin::class)->group(function () {
